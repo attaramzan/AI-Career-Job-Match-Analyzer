@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | CareerMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">CareerMatch <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#features">Features</a>
+            <a href="/#about">About</a>
+        </div>
+
+        <a href="/#analyzer" class="nav-button">New Analysis</a>
+    </nav>
+</header>
+
+<main class="results-section">
+
+    <div class="section-heading">
+        <span>YOUR SAVED RECORDS</span>
+        <h2>Analysis History</h2>
+        <p>View your previous resume and job match analyses.</p>
+    </div>
+
+    <div class="skills-result-card">
+
+        <h3>Total Analyses: {{ analyses|length }}</h3>
+
+        {% for analysis in analyses %}
+
+            <div class="recommendation-item">
+
+                <h4>Analysis #{{ analysis.id }}</h4>
+
+                <p>
+                    <strong>Overall Match:</strong>
+                    {{ analysis.match_score }}%
+                </p>
+
+                <p>
+                    <strong>Skill Match:</strong>
+                    {{ analysis.skill_match_score }}%
+                </p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ analysis.created_at }}
+                </p>
+
+                <p>
+                    <strong>Job Description:</strong>
+                    {{ analysis.job_description[:180] }}{% if analysis.job_description|length > 180 %}...{% endif %}
+                </p>
+
+                <a href="{{ url_for('view_analysis', analysis_id=analysis.id) }}"
+                   class="primary-button">
+                    View Details →
+                </a>
+
+            </div>
+
+        {% else %}
+
+            <p>No previous analyses found. Upload your CV to get started.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="result-actions">
+        <a href="/#analyzer" class="primary-button">
+            Analyze New Resume →
+        </a>
+
+        <a href="/" class="secondary-button">
+            Back to Home
+        </a>
+    </div>
+
+</main>
+
+<footer>
+    <div class="logo">CareerMatch <span>AI</span></div>
+    <p>Intelligent Career Analysis Powered by AI.</p>
+    <small>© 2026 CareerMatch AI. All rights reserved.</small>
+</footer>
+
+</body>
+</html>

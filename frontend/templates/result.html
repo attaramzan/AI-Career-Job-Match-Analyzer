@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career Match Results | CareerMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">CareerMatch <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#features">Features</a>
+            <a href="/#about">About</a>
+            <a href="/history">History</a>
+        </div>
+
+        <a href="/#analyzer" class="nav-button">New Analysis</a>
+    </nav>
+</header>
+
+<main class="results-section">
+
+    <div class="section-heading">
+        <span>YOUR ANALYSIS REPORT</span>
+        <h2>Career Match Results</h2>
+        <p>Here is the comparison between your resume and the job requirements.</p>
+    </div>
+
+    <!-- OVERALL SCORE -->
+
+    <div class="result-score-card">
+        <h3>Overall Job Match Score</h3>
+
+        <div class="result-score">
+            {{ result.match_score }}%
+        </div>
+
+        <p>
+            Your resume and job description have an overall match score of
+            {{ result.match_score }}%.
+        </p>
+    </div>
+
+    <!-- PROGRESS BARS -->
+
+    <div class="score-progress-section">
+
+        <div class="score-progress-item">
+            <div class="score-progress-heading">
+                <h4>Overall Match Score</h4>
+                <span>{{ result.match_score }}%</span>
+            </div>
+
+            <progress class="score-progress-fill"
+                      value="{{ result.match_score }}"
+                      max="100"></progress>
+        </div>
+
+        <div class="score-progress-item">
+            <div class="score-progress-heading">
+                <h4>Skill Match Score</h4>
+                <span>{{ result.skill_match_score }}%</span>
+            </div>
+
+            <progress class="score-progress-fill"
+                      value="{{ result.skill_match_score }}"
+                      max="100"></progress>
+        </div>
+
+        <div class="score-progress-item">
+            <div class="score-progress-heading">
+                <h4>Text Similarity Score</h4>
+                <span>{{ result.text_similarity_score }}%</span>
+            </div>
+
+            <progress class="score-progress-fill"
+                      value="{{ result.text_similarity_score }}"
+                      max="100"></progress>
+        </div>
+
+    </div>
+
+    <!-- SKILL SUMMARY -->
+
+    <div class="result-summary">
+
+        <div class="summary-card">
+            <h3>{{ result.resume_skills|length }}</h3>
+            <p>Resume Skills</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ result.matching_skills|length }}</h3>
+            <p>Matching Skills</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>{{ result.missing_skills|length }}</h3>
+            <p>Missing Skills</p>
+        </div>
+
+    </div>
+
+    <!-- MATCHING SKILLS -->
+
+    <div class="skills-result-card">
+        <h3>✓ Matching Skills</h3>
+
+        <p>Skills found in both your resume and the job description.</p>
+
+        <div class="result-skill-list">
+            {% for skill in result.matching_skills %}
+                <span class="matched-skill">{{ skill }}</span>
+            {% else %}
+                <p>No matching skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- MISSING SKILLS -->
+
+    <div class="skills-result-card">
+        <h3>✦ Skills You Need to Improve</h3>
+
+        <p>These job requirements were not found in your resume.</p>
+
+        <div class="result-skill-list">
+            {% for skill in result.missing_skills %}
+                <span class="missing-skill">{{ skill }}</span>
+            {% else %}
+                <p>Great! No missing skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- ALL RESUME SKILLS -->
+
+    <div class="skills-result-card">
+        <h3>All Extracted Resume Skills</h3>
+
+        <div class="result-skill-list">
+            {% for skill in result.resume_skills %}
+                <span class="normal-skill">{{ skill }}</span>
+            {% else %}
+                <p>No skills were detected in your resume.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- CAREER RECOMMENDATIONS -->
+
+    <div class="skills-result-card">
+
+        <h3>Career Learning Recommendations</h3>
+
+        <p>Recommended courses and learning resources for your missing skills.</p>
+
+        {% for item in result.recommendations %}
+
+            <div class="recommendation-item">
+
+                <h4>{{ item.skill }}</h4>
+
+                <p>
+                    <strong>Recommended Course:</strong>
+                    {{ item.course }}
+                </p>
+
+                <p>
+                    <strong>Learning Platform:</strong>
+                    {{ item.platform }}
+                </p>
+
+                <p>
+                    <strong>Suggested Action:</strong>
+                    {{ item.action }}
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <p>No additional recommendations available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- JOB RANKING SYSTEM -->
+
+    <div class="skills-result-card">
+
+        <h3>Top Job Matches For You</h3>
+
+        <p>
+            Sample jobs ranked according to their match with your resume skills and text.
+        </p>
+
+        {% for job in result.ranked_jobs %}
+
+            <div class="recommendation-item">
+
+                <h4>
+                    #{{ loop.index }} {{ job.title }}
+                </h4>
+
+                <p>
+                    <strong>Company:</strong>
+                    {{ job.company }}
+                </p>
+
+                <p>
+                    <strong>Job Match Score:</strong>
+                    {{ job.match_score }}%
+                </p>
+
+                <p>
+                    <strong>Matching Skills:</strong>
+                    {% if job.matching_skills %}
+                        {{ job.matching_skills|join(", ") }}
+                    {% else %}
+                        None
+                    {% endif %}
+                </p>
+
+                <p>
+                    <strong>Skills to Improve:</strong>
+                    {% if job.missing_skills %}
+                        {{ job.missing_skills|join(", ") }}
+                    {% else %}
+                        None
+                    {% endif %}
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <p>No job matches available.</p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- CAREER ROADMAP -->
+
+    <div class="skills-result-card">
+
+        <h3>🚀 Your Career Roadmap</h3>
+
+        <p>
+            A step-by-step learning plan based on your missing skills.
+        </p>
+
+        {% for stage in result.career_roadmap %}
+
+            <div class="recommendation-item">
+
+                <h4>{{ stage.stage }} Level</h4>
+
+                <p>
+                    <strong>Estimated Duration:</strong>
+                    {{ stage.duration }}
+                </p>
+
+                <p>
+                    <strong>Learning Goal:</strong>
+                    {{ stage.goal }}
+                </p>
+
+                <p><strong>Skills to Learn:</strong></p>
+
+                <div class="result-skill-list">
+                    {% for skill in stage.skills %}
+                        <span class="missing-skill">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>
+                Great! No additional roadmap steps are required
+                based on the detected skills.
+            </p>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="result-actions">
+
+        <a href="{{ url_for('download_report', filename=result.report_filename) }}"
+           class="primary-button">
+            Download PDF Report ↓
+        </a>
+
+        <a href="/#analyzer" class="primary-button">
+            Analyze Another Resume →
+        </a>
+
+        <a href="/history" class="secondary-button">
+            View Analysis History
+        </a>
+
+        <a href="/" class="secondary-button">
+            Back to Home
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    <div class="logo">CareerMatch <span>AI</span></div>
+    <p>Intelligent Career Analysis Powered by AI.</p>
+    <small>© 2026 CareerMatch AI. All rights reserved.</small>
+</footer>
+
+</body>
+</html>

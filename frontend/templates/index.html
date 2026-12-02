@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="AI-powered career and job matching platform. Analyze your resume, discover skill gaps and improve your career.">
+
+    <title>CareerMatch AI | Smart Career Analyzer</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">CareerMatch <span>AI</span></div>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#analyzer">Analyzer</a>
+            <a href="#about">About</a>
+            <a href="/history">History</a>
+        </div>
+
+        <a href="#analyzer" class="nav-button">Analyze Resume</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="tag">AI POWERED CAREER INTELLIGENCE</span>
+
+            <h1>
+                Find Your Perfect
+                <span>Career Match</span>
+            </h1>
+
+            <p>
+                Discover how well your resume matches your dream job.
+                Identify missing skills, analyze your career potential
+                and get intelligent recommendations powered by AI.
+            </p>
+
+            <a href="#analyzer" class="primary-button">
+                Analyze My Resume →
+            </a>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>AI</strong>
+                    <small>Powered Analysis</small>
+                </div>
+
+                <div>
+                    <strong>NLP</strong>
+                    <small>Smart Matching</small>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <small>Career Focused</small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-card">
+
+                <div class="card-heading">
+                    <span>Resume Analysis</span>
+                    <span class="status">AI Ready</span>
+                </div>
+
+                <div class="score-circle">
+                    <div>
+                        <strong>--%</strong>
+                        <small>Match Score</small>
+                    </div>
+                </div>
+
+                <h3>Job Compatibility</h3>
+
+                <p>Your career potential starts here.</p>
+
+                <div class="skill">
+                    <span>Python</span>
+                    <span>AI Analysis</span>
+                </div>
+
+                <div class="skill">
+                    <span>Machine Learning</span>
+                    <span>AI Analysis</span>
+                </div>
+
+                <div class="skill">
+                    <span>Data Analysis</span>
+                    <span>AI Analysis</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANALYZER SECTION -->
+    <section class="analyzer-section" id="analyzer">
+
+        <div class="section-heading">
+
+            <span>START YOUR ANALYSIS</span>
+
+            <h2>Analyze Your Career Match</h2>
+
+            <p>
+                Upload your resume and enter a job description
+                to discover your compatibility.
+            </p>
+
+        </div>
+
+        <div class="analyzer-container">
+
+            <form id="analyzerForm"
+                  action="/analyze"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <div class="form-group">
+
+                    <label for="resume">
+                        Upload Your Resume (PDF)
+                    </label>
+
+                    <div class="upload-box">
+
+                        <div class="upload-icon">📄</div>
+
+                        <h3>Choose Your Resume</h3>
+
+                        <p>
+                            Select your CV in PDF format
+                        </p>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf,application/pdf"
+                            required
+                        >
+
+                    </div>
+
+                    <small class="help-text">
+                        Only PDF files are supported.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="job_description">
+                        Job Description
+                    </label>
+
+                    <textarea
+                        id="job_description"
+                        name="job_description"
+                        rows="9"
+                        placeholder="Paste the complete job description here...
+
+Example:
+
+We are looking for a Python Developer.
+
+Required Skills:
+- Python
+- Machine Learning
+- Data Analysis
+- SQL
+- Problem Solving
+
+Experience:
+1-2 years of experience preferred."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <button type="submit"
+                        class="analyze-button"
+                        id="analyzeButton">
+
+                    Analyze My Resume →
+
+                </button>
+
+                <p class="form-note">
+                    Your resume will be processed for career analysis.
+                </p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+
+        <div class="section-heading">
+
+            <span>OUR FEATURES</span>
+
+            <h2>Everything You Need to Grow</h2>
+
+            <p>
+                Smart tools to understand your skills
+                and improve your career.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card">
+
+                <div class="feature-icon">📄</div>
+
+                <h3>Resume Analysis</h3>
+
+                <p>
+                    Extract important information
+                    and skills from your resume.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">🎯</div>
+
+                <h3>Job Match Score</h3>
+
+                <p>
+                    Measure how closely your resume
+                    matches job requirements.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">🧠</div>
+
+                <h3>Skill Gap Analysis</h3>
+
+                <p>
+                    Discover missing skills and
+                    identify areas for improvement.
+                </p>
+
+            </article>
+
+            <article class="feature-card">
+
+                <div class="feature-icon">🚀</div>
+
+                <h3>Career Recommendations</h3>
+
+                <p>
+                    Get useful learning suggestions
+                    for your career growth.
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about" id="about">
+
+        <span>ABOUT CAREERMATCH AI</span>
+
+        <h2>Make Smarter Career Decisions</h2>
+
+        <p>
+            CareerMatch AI uses Natural Language Processing
+            and Machine Learning techniques to help job seekers
+            understand their job compatibility and improve
+            their professional skills.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="logo">
+        CareerMatch <span>AI</span>
+    </div>
+
+    <p>
+        Intelligent Career Analysis Powered by AI.
+    </p>
+
+    <small>
+        © 2026 CareerMatch AI. All rights reserved.
+    </small>
+
+</footer>
+
+</body>
+</html>

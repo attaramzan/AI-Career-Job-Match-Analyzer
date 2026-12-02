@@ -1,0 +1,10 @@
+
+Flask
+pandas
+numpy
+scikit-learn
+PyMuPDF
+python-dotenv
+joblib
+nltk
+gunicorn
